@@ -19,4 +19,8 @@ public class ProductsPage {
     public String getTitleText() {
         return driver.findElement(title).getText();
     }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
 }

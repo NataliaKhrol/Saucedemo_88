@@ -4,7 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Страница авторизации*/
+ * Страница авторизации
+ */
 
 public class LoginPage {
     private final By loginInput = By.cssSelector("#user-name");
@@ -35,11 +36,4 @@ public class LoginPage {
     public String getErrorMsgText() {
         return driver.findElement(errorText).getText();
     }
-
-    /*
-ДЗ
-    String currentUrl = driver.getCurrentUrl();
-    assertEquals(currentUrl, "https://www.saucedemo.com/inventory.html");
-    assertTrue(currentUrl.contains("inventory.html"));*/
-
 }
