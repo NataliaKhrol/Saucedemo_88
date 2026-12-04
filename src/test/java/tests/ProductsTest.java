@@ -42,7 +42,7 @@ public class ProductsTest extends BaseTest {
         }
         Thread.sleep(3000);
         assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(3, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
+        assertEquals(goodsList.size(), productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
 
         assertTrue(cartPage.getProductsNames().equals(goodsList));
         assertTrue(cartPage.getProductsNames().contains("Sauce Labs Flfffkeece Jacket"));
