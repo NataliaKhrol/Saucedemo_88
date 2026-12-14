@@ -26,9 +26,17 @@ public class LoginPage extends BasePage {
     }
 
     @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
-    public void login(User user) {
+    public void setLoginInput(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
+
+    }
+    @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
+    public void setPasswordInput(User user) {
         driver.findElement(passwordInput).sendKeys(user.getPassword());
+
+    }
+    @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
+    public void login(User user) {
         driver.findElement(submitBtn).click();
     }
 

@@ -1,5 +1,6 @@
 package tests;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -50,6 +51,7 @@ public class LoginTest extends BaseTest {
         );
     }*/
     public void loginUserLogin(String username, String password, String expectedError) {
+        System.out.println("Login incorrect thread: " + Thread.currentThread().getId());
         loginPage.open();
         loginPage.login(username, password);
 
@@ -65,13 +67,21 @@ public class LoginTest extends BaseTest {
     //  @Disabled
     @DisplayName("Проверка авторизации с корректными данными")
     public void correctLogin() throws InterruptedException {
+        System.out.println("Login correct thread: " + Thread.currentThread().getId());
+
+        SoftAssertions softly = new SoftAssertions();
+
         loginPage.open();
         loginPage.login(withAdminPermission());
 
-        assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
+        softly.assertThat(productsPage.getCurrentUrl()).isEqualTo("https://www.saucedemo.com/inventory.html");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.htmlll"));
         Thread.sleep(4000);
-        assertTrue(productsPage.pageTitleVisible());
+
+        softly.assertThat(productsPage.pageTitleVisible()).isTrue();
+
+        // assertTrue(productsPage.pageTitleVisible());
         assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(), "Заголовок страницы не соответствует");
+        softly.assertAll();
     }
 }

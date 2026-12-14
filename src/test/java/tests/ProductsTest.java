@@ -35,8 +35,11 @@ public class ProductsTest extends BaseTest {
     @DisplayName("Добавление 1 товара в корзину")
     @Tag("Positive")
     public void addOneProductToCart() throws InterruptedException {
+        System.out.println("Products add thread: " + Thread.currentThread().getId());
+
         productsPage.addProductToCart("Sauce Labs Bike Light");
         Thread.sleep(3000);
+
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals(productsPage.checkCounterColor(), "rgba(226, 35, 26, 1)");
         assertEquals(1, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
@@ -49,6 +52,8 @@ public class ProductsTest extends BaseTest {
     @DisplayName("Добавление 3 товаров в корзину")
     @Tag("Positive")
     public void addTwoProductsToCart() throws InterruptedException {
+        System.out.println("Products cart thread: " + Thread.currentThread().getId());
+
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
