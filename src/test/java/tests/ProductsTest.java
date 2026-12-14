@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -9,7 +10,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
+@Epic("ЛИчный кабинет поль")
+@Feature("Управле")
+@Story("")
+@Owner("Khrol Natalia @Chat")
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
             List.of("Sauce Labs Bike Light",
@@ -19,9 +25,12 @@ public class ProductsTest extends BaseTest {
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
     }
 
+    @TmsLink("Sauce_7")
+    @Issue("Saucedemo_88")
+    @Severity(SeverityLevel.BLOCKER)
     @Test
     @DisplayName("Добавление 1 товара в корзину")
     @Tag("Positive")
@@ -33,6 +42,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(1, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
     }
 
+    @TmsLink("Sauce_7")
+    @Issue("Saucedemo_88")
+    @Severity(SeverityLevel.BLOCKER)
     @Test
     @DisplayName("Добавление 3 товаров в корзину")
     @Tag("Positive")
@@ -44,7 +56,8 @@ public class ProductsTest extends BaseTest {
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals(goodsList.size(), productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
 
+        productsPage.switchToCart();
         assertTrue(cartPage.getProductsNames().equals(goodsList));
-        assertTrue(cartPage.getProductsNames().contains("Sauce Labs Flfffkeece Jacket"));
+        assertTrue(cartPage.getProductsNames().contains("Sauce Labsдд Fleece Jacket"), "Название товара не совпадает");
     }
 }
