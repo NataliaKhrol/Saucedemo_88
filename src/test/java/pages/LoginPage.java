@@ -1,7 +1,9 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import user.User;
 
 /**
  * Страница авторизации
@@ -18,17 +20,38 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @Step("Открываем нужную страницу")
     public void open() {
         driver.get(BASE_URL);
     }
 
-    public void login(String username, String password) {
-        driver.findElement(loginInput).sendKeys(username);
-        driver.findElement(passwordInput).sendKeys(password);
+    @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
+    public void setLoginInput(User user) {
+        driver.findElement(loginInput).sendKeys(user.getEmail());
+
+    }
+    @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
+    public void setPasswordInput(User user) {
+        driver.findElement(passwordInput).sendKeys(user.getPassword());
+
+    }
+    @Step("Авторизовываемся под кредами: = {user.email}, {user.password}")
+    public void login(User user) {
         driver.findElement(submitBtn).click();
     }
 
-    public boolean errorMsgVisible() {
+    public void login(String user, String password) {
+        driver.findElement(loginInput).sendKeys(user);
+        driver.findElement(passwordInput).sendKeys(user);
+        driver.findElement(submitBtn).click();
+    }
+
+    public void login(String user, int bla) {
+        driver.findElement(loginInput).sendKeys(user);
+        driver.findElement(submitBtn).click();
+    }
+
+      public boolean errorMsgVisible() {
         return driver.findElement(error).isDisplayed();
     }
 

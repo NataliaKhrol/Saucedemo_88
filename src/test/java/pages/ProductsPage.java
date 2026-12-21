@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -10,6 +11,7 @@ public class ProductsPage extends BasePage {
     private final By productAddedCartLocator =
             By.cssSelector(DATA_TEST_PATTERN.formatted("add-to-cart-sauce-labs-bike-light"));
     private final By cartCountLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
+    private final By cartLink = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -27,7 +29,7 @@ public class ProductsPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
-
+    @Step("Добавляем товары в корзину")
     public void addProductToCart(String goodsName) {
         By addToCartButton = By.xpath(ADD_TO_CART.formatted(goodsName));
         driver.findElement(addToCartButton).click();
@@ -43,5 +45,9 @@ public class ProductsPage extends BasePage {
 
     public boolean cartCounterIsVisible() {
         return driver.findElement(cartCountLocator).isDisplayed();
+    }
+
+    public void switchToCart() {
+        driver.findElement(cartLink).click();
     }
 }
