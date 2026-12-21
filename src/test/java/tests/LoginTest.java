@@ -11,6 +11,8 @@ import static user.UserFactory.withAdminPermission;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
+
     @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
     @Order(1)
     @CsvSource({
@@ -59,8 +61,6 @@ public class LoginTest extends BaseTest {
         assertEquals(loginPage.getErrorMsgText(), expectedError);
     }
 
-    //@Test
-
     @Order(2)
     @RepeatedTest(1)
     @Tag("Firth")
@@ -68,8 +68,6 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка авторизации с корректными данными")
     public void correctLogin() throws InterruptedException {
         System.out.println("Login correct thread: " + Thread.currentThread().getId());
-
-        SoftAssertions softly = new SoftAssertions();
 
         loginPage.open();
         loginPage.login(withAdminPermission());
