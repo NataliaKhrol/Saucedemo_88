@@ -1,8 +1,7 @@
 name: CI
 
 on:
-  push:
-    branches: [master]
+
   pull_request:
     branches: [master]
 
@@ -18,3 +17,6 @@ jobs:
         with:
           distribution: 'corretto'
           java-version: '17'
+
+      - name: Build and run tests
+        run: mvn clean test
